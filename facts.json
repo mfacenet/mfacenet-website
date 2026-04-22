@@ -1,0 +1,78 @@
+{
+  "site": {
+    "host": "mface.net",
+    "user": "shawn",
+    "shell": "zsh 5.9",
+    "uptime": "9,863d"
+  },
+  "about": {
+    "name": "Shawn Stratton",
+    "role": "Principal Platform Architect",
+    "employer": "$AIRLINE",
+    "intro": "Platform architect. I get called in during the messy parts — scale-up, post-acquisition, retooling — and turn \"ad hoc\" into something versioned, boring, and documented.",
+    "likes": [
+      "determinism over entropy",
+      "explicit systems over tribal knowledge",
+      "reproducibility over manual intervention",
+      "platform sovereignty over vendor dependency",
+      "architecture that scales beyond individuals"
+    ],
+    "footer": "// operating at the architecture-and-execution seam. smaller blast radius, larger coffee cup."
+  },
+  "projects": [
+    { "name": "skaphos/",      "kind": "dir",  "desc": "co-founder · github.com/skaphos", "url": "https://github.com/skaphos" },
+    { "name": "rillanai/",     "kind": "dir",  "desc": "co-founder · github.com/rillanai", "url": "https://github.com/rillanai" },
+    { "name": "idp/",          "kind": "dir",  "desc": "internal platform @ $AIRLINE · multi-cluster k8s, gitops" },
+    { "name": "adrs/",         "kind": "dir",  "desc": "decision records that outlive the decider" },
+    { "name": "pipeline.yml",  "kind": "yaml", "size": "4.2K", "desc": "deploy: 40m → 6m, mostly by deleting things" },
+    { "name": "mface.net",     "kind": "html", "size": "8.1K", "desc": "this site. under construction since 1998." }
+  ],
+  "now": [
+    ["2026-04-21 08:47", "INFO",  "idp: promoting cluster baseline to v2. fewer knobs, more defaults."],
+    ["2026-04-20 09:12", "INFO",  "migration kickoff: monolith → smaller monoliths. scope before speed."],
+    ["2026-04-18 16:40", "INFO",  "PR merged: rewrote deploy gate in go. less ceremony, same safety."],
+    ["2026-04-17 10:30", "NOTE",  "ADR-031 drafted: one gitops repo per environment, not per team."],
+    ["2026-04-16 14:05", "NOTE",  "skaphos: refactor auth layer. feel better about it."],
+    ["2026-04-15 11:02", "NOTE",  "reading: post-mortems where nobody gets blamed."],
+    ["2026-04-12 22:18", "DEBUG", "rillanai: rebuilt local dev loop with LLM-assisted scaffolding. 3x faster."],
+    ["2026-04-10 13:22", "INFO",  "runbook written *before* the migration. novel concept."],
+    ["2026-04-09 08:04", "INFO",  "rediscovered plan9 rc. still weird. still good."]
+  ],
+  "uses": [
+    ["editor",    "vim"],
+    ["shell",     "zsh"],
+    ["terminals", "iterm2 (osx) + windows terminal"],
+    ["platforms", "windows + wsl, osx"],
+    ["notes",     "markdown, always markdown"],
+    ["decisions", "ADRs in-repo, not in wikis"],
+    ["infra",     "kubernetes, gitops, terraform"],
+    ["keyboard",  "mechanical, loud enough to annoy"],
+    ["monitors",  "2, one vertical for logs"],
+    ["coffee",    "not my thing, actually"]
+  ],
+  "contact": [
+    ["Login",    "shawn",                       null],
+    ["Name",     "Shawn Stratton",              null],
+    ["Role",     "Principal Platform Architect", null],
+    ["Email",    "shawn@mface.net",             "mailto:shawn@mface.net"],
+    ["GitHub",   "github.com/mfacenet",         "https://github.com/mfacenet"],
+    ["X",        "@mfacenet",                   "https://x.com/mfacenet"],
+    ["LinkedIn", "linkedin.com/in/sstratton",   "https://linkedin.com/in/sstratton"],
+    ["Other",    "webop.ninja",                 "https://webop.ninja"],
+    ["Plan",     "turn ad hoc infrastructure into platform primitives. write it down.", null]
+  ],
+  "motd": "the best platform decisions outlive the person who made them.",
+  "secret": "you found it. that's the whole prize. go have a snack.",
+  "fortunes": [
+    "Those who don't understand UNIX are condemned to reinvent it, poorly.",
+    "A computer lets you make more mistakes faster than any other invention.",
+    "The best runbook is the one you never had to open.",
+    "Boring is a feature. Deterministic is a platform.",
+    "Rule of thumb: if the incident has a name, you're already losing.",
+    "Tribal knowledge is a single point of failure with a pulse.",
+    "I have not failed. I've found 10,000 ways that don't deploy.",
+    "An ADR is cheaper than a postmortem.",
+    "Every sufficiently advanced deployment script is indistinguishable from a séance.",
+    "Standardize the boring parts so the interesting ones have room to breathe."
+  ]
+}

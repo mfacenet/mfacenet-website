@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mface.net</title>
+  <meta name="description" content="shawn stratton — platform architect. plain text, long feedback loops." />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><text x='6' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%23e95420'>&gt;_</text></svg>" />
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #000; }
+    body { overflow: hidden; }
+    * { box-sizing: border-box; }
+    #root, #root > * { height: 100%; }
+    /* pre-hydration splash (visible until React mounts) */
+    #splash {
+      position: fixed; inset: 0; background: #000; color: #8ae234;
+      font-family: "JetBrains Mono","IBM Plex Mono","Menlo","Consolas",monospace;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; letter-spacing: .02em;
+    }
+    #splash::after { content: '_'; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="splash">booting mface.net</div>
+  <div id="root"></div>
+  <script type="text/babel" src="src/palette.jsx"></script>
+  <script type="text/babel" src="src/content.jsx"></script>
+  <script type="text/babel" src="src/games.jsx"></script>
+  <script type="text/babel" src="src/pane.jsx"></script>
+  <script type="text/babel" src="src/shell.jsx"></script>
+  <script type="text/babel">
+    function App() {
+      const [ready, setReady] = React.useState(false);
+      React.useEffect(() => {
+        (async () => {
+          try {
+            window.TERM_CONTENT = await window.TERM_CONTENT_LOADER();
+          } catch (e) {
+            console.error('facts load failed', e);
+            window.TERM_CONTENT = { banner: [], help: [], about: [], projects: [], now: [], uses: [], contact: [], motd: [], secret: [], fs: {}, fileMap: {}, fortunes: ['(no fortunes)'], site: {} };
+          }
+          document.getElementById('splash')?.remove();
+          setReady(true);
+        })();
+      }, []);
+      if (!ready) return null;
+      return <TerminalSite fullscreen />;
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
