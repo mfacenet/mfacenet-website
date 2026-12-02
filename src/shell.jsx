@@ -40,6 +40,7 @@ function TerminalSite() {
       [C.dim,   ''],
       [C.orange, ' * The paved road is shorter than the scenic route, but also boring.'],
       [C.orange, ' * Type `help` for the list of commands. Type `motd` for the day\'s wisdom.'],
+      ...(T.motdToday ? [[C.dim, ''], [C.fg, '  "' + T.motdToday + '"']] : []),
       [C.dim,   ''],
       [C.dim,   'Last login: Mon Apr 20 09:14:02 2026 from 10.0.0.42'],
     ];

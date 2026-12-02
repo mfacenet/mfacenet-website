@@ -3,11 +3,11 @@
     "host": "mface.net",
     "user": "shawn",
     "shell": "zsh 5.9",
-    "uptime": "9,863d"
+    "uptime": "10,087d"
   },
   "about": {
     "name": "Shawn Stratton",
-    "role": "Principal Platform Architect",
+    "role": "Lead Platform Architect",
     "employer": "$AIRLINE",
     "intro": "Platform architect. I get called in during the messy parts — scale-up, post-acquisition, retooling — and turn \"ad hoc\" into something versioned, boring, and documented.",
     "likes": [
@@ -20,23 +20,35 @@
     "footer": "// operating at the architecture-and-execution seam. smaller blast radius, larger coffee cup."
   },
   "projects": [
-    { "name": "skaphos/",      "kind": "dir",  "desc": "co-founder · github.com/skaphos", "url": "https://github.com/skaphos" },
-    { "name": "rillanai/",     "kind": "dir",  "desc": "co-founder · github.com/rillanai", "url": "https://github.com/rillanai" },
-    { "name": "idp/",          "kind": "dir",  "desc": "internal platform @ $AIRLINE · multi-cluster k8s, gitops" },
-    { "name": "adrs/",         "kind": "dir",  "desc": "decision records that outlive the decider" },
-    { "name": "pipeline.yml",  "kind": "yaml", "size": "4.2K", "desc": "deploy: 40m → 6m, mostly by deleting things" },
-    { "name": "mface.net",     "kind": "html", "size": "8.1K", "desc": "this site. under construction since 1998." }
+    { "name": "skaphos/",  "kind": "dir", "desc": "co-founder · control-plane tooling for k8s platform teams · skaphos.io", "url": "https://skaphos.io",
+      "children": [
+        { "name": "repokeeper", "kind": "bin", "size": "v2.1", "desc": "repository collections as explicit operational state", "url": "https://github.com/skaphos/repokeeper" },
+        { "name": "oiax",       "kind": "bin", "size": "v2.1", "desc": "branch-per-env gitops promotion, and the backflow nobody remembers", "url": "https://github.com/skaphos/oiax" },
+        { "name": "fathom",     "kind": "bin", "size": "v0.6", "desc": "is the platform actually healthy, or just green? operator + fathomctl", "url": "https://github.com/skaphos/fathom" },
+        { "name": "sting",      "kind": "bin", "size": "v1.3", "desc": "your commit history, queryable by you or your agent", "url": "https://github.com/skaphos/sting" },
+        { "name": "keleustes/", "kind": "dir", "desc": "gitops delivery control plane · scaffolded, not yet sailing", "url": "https://github.com/skaphos/keleustes" }
+      ]
+    },
+    { "name": "rillanai/", "kind": "dir", "desc": "founder · local-first context control plane for AI · rillan.io", "url": "https://github.com/rillanai",
+      "children": [
+        { "name": "rillan-skills", "kind": "bin", "size": "v1.3", "desc": "skill packs for claude code, codex, opencode, copilot", "url": "https://github.com/rillanai/rillan-skills" }
+      ]
+    },
+    { "name": "idp/",      "kind": "dir",  "desc": "internal platform @ $AIRLINE · multi-cluster k8s, gitops" },
+    { "name": "adrs/",     "kind": "dir",  "desc": "decision records that outlive the decider" },
+    { "name": "mface.net", "kind": "html", "size": "8.1K", "desc": "this site. under construction since 1998." }
   ],
   "now": [
-    ["2026-04-21 08:47", "INFO",  "idp: promoting cluster baseline to v2. fewer knobs, more defaults."],
-    ["2026-04-20 09:12", "INFO",  "migration kickoff: monolith → smaller monoliths. scope before speed."],
-    ["2026-04-18 16:40", "INFO",  "PR merged: rewrote deploy gate in go. less ceremony, same safety."],
-    ["2026-04-17 10:30", "NOTE",  "ADR-031 drafted: one gitops repo per environment, not per team."],
-    ["2026-04-16 14:05", "NOTE",  "skaphos: refactor auth layer. feel better about it."],
-    ["2026-04-15 11:02", "NOTE",  "reading: post-mortems where nobody gets blamed."],
-    ["2026-04-12 22:18", "DEBUG", "rillanai: rebuilt local dev loop with LLM-assisted scaffolding. 3x faster."],
-    ["2026-04-10 13:22", "INFO",  "runbook written *before* the migration. novel concept."],
-    ["2026-04-09 08:04", "INFO",  "rediscovered plan9 rc. still weird. still good."]
+    ["2026-11-28 13:25", "INFO",  "repokeeper v2.1.1 out. rillan-skills v1.3.0 five minutes earlier. busy saturday."],
+    ["2026-11-22 19:10", "INFO",  "release-please-ado v0.1.0: upstream release-please, running in azure devops. no fork."],
+    ["2026-11-22 15:15", "INFO",  "oiax v2.1.2: plans against the fetched origin tip, not whatever was checked out."],
+    ["2026-11-05 19:54", "NOTE",  "rillan: portable agent workstreams as a foundational use case. context should travel."],
+    ["2026-10-12 18:31", "INFO",  "fathom v0.6.0 ships fathomctl. platform health you can ask questions of."],
+    ["2026-10-11 23:29", "INFO",  "sting v1.3.0. yes, it was late. yes, it was a sunday."],
+    ["2026-09-06 00:02", "INFO",  "repokeeper v2.0.0 tagged at midnight, a day after oiax v2.0.0. major versions, minor sleep."],
+    ["2026-08-01 09:00", "NOTE",  "$AIRLINE: contractor → full-time. same platform, new badge."],
+    ["2026-06-17 12:20", "DEBUG", "wake: four repos collapsed into one go.work monorepo. fewer tags to push."],
+    ["2026-04-21 08:47", "INFO",  "idp: promoting cluster baseline to v2. fewer knobs, more defaults."]
   ],
   "uses": [
     ["editor",    "vim"],
@@ -53,7 +65,7 @@
   "contact": [
     ["Login",    "shawn",                       null],
     ["Name",     "Shawn Stratton",              null],
-    ["Role",     "Principal Platform Architect", null],
+    ["Role",     "Lead Platform Architect",     null],
     ["Email",    "shawn@mface.net",             "mailto:shawn@mface.net"],
     ["GitHub",   "github.com/mfacenet",         "https://github.com/mfacenet"],
     ["X",        "@mfacenet",                   "https://x.com/mfacenet"],
@@ -61,7 +73,26 @@
     ["Other",    "webop.ninja",                 "https://webop.ninja"],
     ["Plan",     "turn ad hoc infrastructure into platform primitives. write it down.", null]
   ],
-  "motd": "the best platform decisions outlive the person who made them.",
+  "motd": [
+    "the best platform decisions outlive the person who made them.",
+    "if it isn't in version control, it didn't happen. if it is, someone will ask why.",
+    "every manual step is a future incident with a calendar invite.",
+    "defaults are policy. choose them like you'll be paged for them.",
+    "green dashboards are a claim, not a proof.",
+    "the paved road only works if it's faster than the dirt path next to it.",
+    "write the ADR before the argument, not after the outage.",
+    "kubectl edit in prod is a confession, not a fix.",
+    "a platform is a product whose customers can't leave. act like they could.",
+    "drift is just state you forgot to declare.",
+    "the second cluster is where your abstractions find out what they really are.",
+    "automate the toil, document the judgment.",
+    "if the rollback plan is 'we'll figure it out', you've found the plan.",
+    "reproducible beats clever. clever gets paged at 3am.",
+    "today's workaround is next year's load-bearing wall.",
+    "the job isn't done when it deploys. it's done when someone else can deploy it.",
+    "make the right thing the easy thing, then quietly make the wrong thing annoying.",
+    "context is the most expensive thing to rebuild. keep it somewhere that isn't a person."
+  ],
   "secret": "you found it. that's the whole prize. go have a snack.",
   "fortunes": [
     "Those who don't understand UNIX are condemned to reinvent it, poorly.",

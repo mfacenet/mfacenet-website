@@ -23,6 +23,48 @@ window.TERM_CONTENT_LOADER = async function () {
     i % 2 === 1 ? span(C.yellow, `"${seg}"`) : plain(seg)
   );
 
+  // Projects nest: an org dir may carry `children`. Rendered as a tree.
+  const countProjects = (ps) => ps.reduce((n, p) => n + 1 + countProjects(p.children || []), 0);
+  const projectRow = (p, prefix) => {
+    const col = { dir: C.blue, bin: C.green, yaml: C.yellow, md: C.cyan, html: C.magenta }[p.kind] || C.fg;
+    const perm = p.kind === 'dir' ? 'drwxr-xr-x' : p.kind === 'bin' ? '-rwxr-xr-x' : '-rw-r--r--';
+    const name = p.name.padEnd(Math.max(18 - prefix.length, p.name.length + 1));
+    return line(
+      span(C.dim, perm + ' '),
+      span(C.dim, 'shawn '),
+      span(C.dim, prefix),
+      p.url
+        ? { type: 'link', href: p.url, color: col, text: name, bold: true }
+        : span(col, name),
+      span(C.dim, (p.size || '—').padStart(6) + '  '),
+      span(C.fg, p.desc),
+    );
+  };
+  const projectRows = (ps, indent) => ps.flatMap((p, i) => {
+    const last = i === ps.length - 1;
+    return [
+      projectRow(p, indent + (last ? '└── ' : '├── ')),
+      ...projectRows(p.children || [], indent + (last ? '    ' : '│   ')),
+    ];
+  });
+  // top level has no tree prefix; children get ├── / └──
+  const topRows = (ps) => ps.flatMap((p) => [projectRow(p, ''), ...projectRows(p.children || [], '')]);
+
+  // fs entries for /home/shawn/projects and every nested dir under it
+  const projectFs = {};
+  const walk = (ps, path) => {
+    projectFs[path] = ps.map((p) => p.name);
+    ps.forEach((p) => { if (p.children) walk(p.children, path + '/' + p.name.replace(/\/$/, '')); });
+  };
+  walk(F.projects, '/home/shawn/projects');
+
+  // motd: a pool, one per calendar day (stable across reloads that day)
+  const motds = [].concat(F.motd || []).filter(Boolean);
+  const now = new Date();
+  const dayNum = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+  const motdToday = motds.length ? motds[dayNum % motds.length] : '';
+  const dateStr = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+
   return {
     banner: [
       line(span(C.orange, ' __  __ _____ _    ___ _____   _   _ _____ _____ ')),
@@ -71,20 +113,8 @@ window.TERM_CONTENT_LOADER = async function () {
     ],
 
     projects: [
-      line(span(C.dim, `total ${F.projects.length}`)),
-      ...F.projects.map((p) => {
-        const col = { dir: C.blue, yaml: C.yellow, md: C.cyan, html: C.magenta }[p.kind] || C.fg;
-        const perm = p.kind === 'dir' ? 'drwxr-xr-x' : '-rw-r--r--';
-        return line(
-          span(C.dim, perm + ' '),
-          span(C.dim, 'shawn '),
-          p.url
-            ? { type: 'link', href: p.url, color: col, text: p.name.padEnd(16), bold: true }
-            : span(col, p.name.padEnd(16)),
-          span(C.dim, (p.size || '—').padStart(6) + '  '),
-          span(C.fg, p.desc),
-        );
-      }),
+      line(span(C.dim, `total ${countProjects(F.projects)}`)),
+      ...topRows(F.projects),
     ],
 
     now: [
@@ -111,10 +141,11 @@ window.TERM_CONTENT_LOADER = async function () {
     ],
 
     motd: [
-      line(span(C.magenta, '── message of the day ──')),
-      line(span(C.fg, `  "${F.motd}"`)),
-      line(span(C.dim, '  — shawn, probably')),
+      line(span(C.magenta, '── message of the day ──'), span(C.dim, `  ${dateStr}`)),
+      line(span(C.fg, `  "${motdToday}"`)),
+      line(span(C.dim, `  — shawn, probably · ${(dayNum % (motds.length || 1)) + 1}/${motds.length} · try again tomorrow`)),
     ],
+    motdToday,
 
     secret: [
       line(span(C.magenta, '~ .secret ~')),
@@ -124,7 +155,7 @@ window.TERM_CONTENT_LOADER = async function () {
     fs: {
       '/': ['home/', 'etc/', 'var/', 'README'],
       '/home/shawn': ['about.md', 'projects/', 'now.log', 'contact.vcf', '.secret'],
-      '/home/shawn/projects': ['skaphos/', 'rillanai/', 'idp/', 'pipeline.yml', 'mface.net'],
+      ...projectFs,
       '/etc': ['uses.conf', 'motd'],
     },
     fileMap: {
