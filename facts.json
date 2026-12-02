@@ -20,17 +20,23 @@
     "footer": "// operating at the architecture-and-execution seam. smaller blast radius, larger coffee cup."
   },
   "projects": [
-    { "name": "skaphos/",      "kind": "dir",  "desc": "co-founder · control-plane tooling for k8s platform teams · skaphos.io", "url": "https://skaphos.io" },
-    { "name": "rillanai/",     "kind": "dir",  "desc": "founder · local-first context control plane for AI · rillan.io", "url": "https://github.com/rillanai" },
-    { "name": "repokeeper",    "kind": "bin",  "size": "v2.1", "desc": "repository collections as explicit operational state", "url": "https://github.com/skaphos/repokeeper" },
-    { "name": "oiax",          "kind": "bin",  "size": "v2.1", "desc": "branch-per-env gitops promotion, and the backflow nobody remembers", "url": "https://github.com/skaphos/oiax" },
-    { "name": "fathom",        "kind": "bin",  "size": "v0.6", "desc": "is the platform actually healthy, or just green? operator + fathomctl", "url": "https://github.com/skaphos/fathom" },
-    { "name": "sting",         "kind": "bin",  "size": "v1.3", "desc": "your commit history, queryable by you or your agent", "url": "https://github.com/skaphos/sting" },
-    { "name": "rillan-skills", "kind": "bin",  "size": "v1.3", "desc": "skill packs for claude code, codex, opencode, copilot", "url": "https://github.com/rillanai/rillan-skills" },
-    { "name": "keleustes/",    "kind": "dir",  "desc": "gitops delivery control plane · scaffolded, not yet sailing", "url": "https://github.com/skaphos/keleustes" },
-    { "name": "idp/",          "kind": "dir",  "desc": "internal platform @ $AIRLINE · multi-cluster k8s, gitops" },
-    { "name": "adrs/",         "kind": "dir",  "desc": "decision records that outlive the decider" },
-    { "name": "mface.net",     "kind": "html", "size": "8.1K", "desc": "this site. under construction since 1998." }
+    { "name": "skaphos/",  "kind": "dir", "desc": "co-founder · control-plane tooling for k8s platform teams · skaphos.io", "url": "https://skaphos.io",
+      "children": [
+        { "name": "repokeeper", "kind": "bin", "size": "v2.1", "desc": "repository collections as explicit operational state", "url": "https://github.com/skaphos/repokeeper" },
+        { "name": "oiax",       "kind": "bin", "size": "v2.1", "desc": "branch-per-env gitops promotion, and the backflow nobody remembers", "url": "https://github.com/skaphos/oiax" },
+        { "name": "fathom",     "kind": "bin", "size": "v0.6", "desc": "is the platform actually healthy, or just green? operator + fathomctl", "url": "https://github.com/skaphos/fathom" },
+        { "name": "sting",      "kind": "bin", "size": "v1.3", "desc": "your commit history, queryable by you or your agent", "url": "https://github.com/skaphos/sting" },
+        { "name": "keleustes/", "kind": "dir", "desc": "gitops delivery control plane · scaffolded, not yet sailing", "url": "https://github.com/skaphos/keleustes" }
+      ]
+    },
+    { "name": "rillanai/", "kind": "dir", "desc": "founder · local-first context control plane for AI · rillan.io", "url": "https://github.com/rillanai",
+      "children": [
+        { "name": "rillan-skills", "kind": "bin", "size": "v1.3", "desc": "skill packs for claude code, codex, opencode, copilot", "url": "https://github.com/rillanai/rillan-skills" }
+      ]
+    },
+    { "name": "idp/",      "kind": "dir",  "desc": "internal platform @ $AIRLINE · multi-cluster k8s, gitops" },
+    { "name": "adrs/",     "kind": "dir",  "desc": "decision records that outlive the decider" },
+    { "name": "mface.net", "kind": "html", "size": "8.1K", "desc": "this site. under construction since 1998." }
   ],
   "now": [
     ["2026-11-28 13:25", "INFO",  "repokeeper v2.1.1 out. rillan-skills v1.3.0 five minutes earlier. busy saturday."],
@@ -67,7 +73,26 @@
     ["Other",    "webop.ninja",                 "https://webop.ninja"],
     ["Plan",     "turn ad hoc infrastructure into platform primitives. write it down.", null]
   ],
-  "motd": "the best platform decisions outlive the person who made them.",
+  "motd": [
+    "the best platform decisions outlive the person who made them.",
+    "if it isn't in version control, it didn't happen. if it is, someone will ask why.",
+    "every manual step is a future incident with a calendar invite.",
+    "defaults are policy. choose them like you'll be paged for them.",
+    "green dashboards are a claim, not a proof.",
+    "the paved road only works if it's faster than the dirt path next to it.",
+    "write the ADR before the argument, not after the outage.",
+    "kubectl edit in prod is a confession, not a fix.",
+    "a platform is a product whose customers can't leave. act like they could.",
+    "drift is just state you forgot to declare.",
+    "the second cluster is where your abstractions find out what they really are.",
+    "automate the toil, document the judgment.",
+    "if the rollback plan is 'we'll figure it out', you've found the plan.",
+    "reproducible beats clever. clever gets paged at 3am.",
+    "today's workaround is next year's load-bearing wall.",
+    "the job isn't done when it deploys. it's done when someone else can deploy it.",
+    "make the right thing the easy thing, then quietly make the wrong thing annoying.",
+    "context is the most expensive thing to rebuild. keep it somewhere that isn't a person."
+  ],
   "secret": "you found it. that's the whole prize. go have a snack.",
   "fortunes": [
     "Those who don't understand UNIX are condemned to reinvent it, poorly.",

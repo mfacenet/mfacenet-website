@@ -101,15 +101,12 @@ function TermPane({ paneId, initial, onFocus, isFocused, prompts = true }) {
 
   const mkLine = (color, text) => ({ type: 'line', parts: [{ type: 'span', color, text }] });
 
-  const doLs = (path) => {
-    const full = resolvePath(path || '.');
-    const entries = T.fs[full === '/home/shawn' ? '/home/shawn' : full];
-    if (!entries) return [mkLine(C.red, `ls: cannot access '${path}': No such file or directory`)];
-    const showHidden = (path || '').includes('-a') || (path || '').startsWith('-');
-    const stripped = (path || '').replace(/^-\w+\s*/, '').trim();
-    const base = stripped || '.';
-    const target = resolvePath(base);
-    const list = T.fs[target === '/home/shawn' ? '/home/shawn' : target] || [];
+  const doLs = (args) => {
+    const words = (args || '').split(/\s+/).filter(Boolean);
+    const showHidden = words.some((w) => /^-\w*a/.test(w));
+    const path = words.find((w) => !w.startsWith('-')) || '.';
+    const list = T.fs[resolvePath(path)];
+    if (!list) return [mkLine(C.red, `ls: cannot access '${path}': No such file or directory`)];
     const visible = list.filter((n) => showHidden || !n.startsWith('.'));
     return [{
       type: 'line',
@@ -128,19 +125,29 @@ function TermPane({ paneId, initial, onFocus, isFocused, prompts = true }) {
     return T[key] || [mkLine(C.red, `cat: ${name}: I/O error`)];
   };
 
+  const HOME = '/home/shawn';
+
   const doCd = (path) => {
-    if (!path || path === '~') { setCwd('~'); return; }
-    if (path === '..') { setCwd('~'); return; }
-    if (path === 'projects' || path === 'projects/' || path === '~/projects') { setCwd('~/projects'); return; }
-    append(mkLine(C.red, `cd: ${path}: No such file or directory`));
+    const full = resolvePath(path || '~');
+    if (!T.fs[full]) { append(mkLine(C.red, `cd: ${path}: No such file or directory`)); return; }
+    setCwd(full === HOME ? '~' : full.startsWith(HOME + '/') ? '~' + full.slice(HOME.length) : full);
   };
 
+  // Resolve a path against the current cwd into an absolute, normalized path.
   const resolvePath = (p) => {
-    if (!p || p === '.' || p === '~') return '/home/shawn';
-    if (p === '/') return '/';
-    if (p === 'projects' || p === 'projects/' || p === '~/projects') return '/home/shawn/projects';
-    if (p === '/etc' || p === '/etc/') return '/etc';
-    return p;
+    p = (p || '.').trim();
+    const cwdAbs = cwd === '~' ? HOME : cwd.startsWith('~/') ? HOME + cwd.slice(1) : cwd;
+    let abs;
+    if (p === '~' || p.startsWith('~/')) abs = HOME + p.slice(1);
+    else if (p.startsWith('/')) abs = p;
+    else abs = cwdAbs + '/' + p;
+    const out = [];
+    abs.split('/').forEach((seg) => {
+      if (!seg || seg === '.') return;
+      if (seg === '..') out.pop();
+      else out.push(seg);
+    });
+    return '/' + out.join('/');
   };
 
   const onKey = (e) => {
