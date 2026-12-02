@@ -73,8 +73,8 @@ window.TERM_CONTENT_LOADER = async function () {
     projects: [
       line(span(C.dim, `total ${F.projects.length}`)),
       ...F.projects.map((p) => {
-        const col = { dir: C.blue, yaml: C.yellow, md: C.cyan, html: C.magenta }[p.kind] || C.fg;
-        const perm = p.kind === 'dir' ? 'drwxr-xr-x' : '-rw-r--r--';
+        const col = { dir: C.blue, bin: C.green, yaml: C.yellow, md: C.cyan, html: C.magenta }[p.kind] || C.fg;
+        const perm = p.kind === 'dir' ? 'drwxr-xr-x' : p.kind === 'bin' ? '-rwxr-xr-x' : '-rw-r--r--';
         return line(
           span(C.dim, perm + ' '),
           span(C.dim, 'shawn '),
@@ -124,7 +124,7 @@ window.TERM_CONTENT_LOADER = async function () {
     fs: {
       '/': ['home/', 'etc/', 'var/', 'README'],
       '/home/shawn': ['about.md', 'projects/', 'now.log', 'contact.vcf', '.secret'],
-      '/home/shawn/projects': ['skaphos/', 'rillanai/', 'idp/', 'pipeline.yml', 'mface.net'],
+      '/home/shawn/projects': F.projects.map((p) => p.name),
       '/etc': ['uses.conf', 'motd'],
     },
     fileMap: {
